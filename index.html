@@ -1,19 +1,100 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mini App</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  </head>
-  <body style="margin:0;background:#121212;color:#ffffff;font-family:sans-serif;padding:24px;">
-    <h2>Работает</h2>
-    <p>Если видишь этот текст — ссылка и Telegram WebView живы.</p>
-    <script>
-      if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-      }
-    </script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift Box</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --card: #171c24;
+      --text: #f3f6fa;
+      --muted: #9aa4b2;
+      --accent: #3b82f6;
+      --border: #262e3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .price { font-weight: 700; font-size: 16px; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h2 style="margin:0 0 4px;">Gift Box</h2>
+      <div class="muted" id="user-label">Загрузка профиля...</div>
+    </div>
+  </div>
+
+  <div class="grid" id="catalog"></div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const user = tg?.initDataUnsafe?.user;
+    document.getElementById("user-label").textContent = user
+      ? `Привет, ${user.first_name}${user.username ? ` (@${user.username})` : ""}`
+      : "Режим предпросмотра";
+
+    const items = [
+      { id: "prem_3m", title: "Telegram Premium · 3 мес", price: "По запросу" },
+      { id: "prem_12m", title: "Telegram Premium · 12 мес", price: "По запросу" },
+      { id: "gift_box", title: "Подарочный бокс", price: "По запросу" },
+      { id: "stars_pack", title: "Набор звёзд", price: "По запросу" }
+    ];
+
+    const catalog = document.getElementById("catalog");
+    items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <strong>${item.title}</strong>
+        <div class="price">${item.price}</div>
+        <button type="button">Выбрать</button>
+      `;
+      card.querySelector("button").addEventListener("click", () => {
+        const payload = JSON.stringify({ action: "order", item: item.id });
+        if (tg?.sendData) {
+          tg.sendData(payload);
+        } else {
+          alert(`Выбрано: ${item.title}`);
+        }
+      });
+      catalog.appendChild(card);
+    });
+  </script>
+</body>
 </html>
