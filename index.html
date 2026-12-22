@@ -1,95 +1,29 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Gift Box — Royal</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root {
-      --bg: #070709;
-      --panel: #131117;
-      --panel-2: #1b1720;
-      --gold: #e6c16d;
-      --gold-hi: #ffe39f;
-      --gold-lo: #9b772e;
-      --text: #f7f4ec;
-      --muted: #a69d8a;
-      --line: rgba(230, 193, 109, 0.24);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 16px 14px 48px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(820px 360px at 50% -60px, rgba(230, 193, 109, 0.2), transparent 65%),
-        var(--bg);
-    }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #1d1711, #0e0d11);
-      border: 1px solid var(--line);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-    }
-    .brand {
-      font-size: 19px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      color: var(--gold-hi);
-    }
-    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .tag {
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold-hi);
-      background: rgba(230, 193, 109, 0.12);
-      border: 1px solid var(--line);
-      white-space: nowrap;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin: 14px 0;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .tab {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--muted);
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab.active {
-      color: #141008;
-      border-color: var(--gold-hi);
-      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, var
+    body{margin:0;padding:16px;background:#09080b;color:#f7f4ec;font-family:system-ui,sans-serif}
+    h1{margin:0 0 14px;color:#ffe39f;font-size:22px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .card{background:#16131a;border:1px solid #d4af5a;border-radius:14px;padding:14px}
+    .price{color:#ffe39f;font-weight:800;margin:8px 0}
+    a{display:block;text-align:center;padding:10px;border-radius:10px;background:#e6c16d;color:#141008;font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <h1>GIFT BOX · ROYAL</h1>
+  <div class="grid">
+    <div class="card"><b>Golden Crown Gift (NFT)</b><div class="price">45 TON</div><a href="https://t.me/gift_box_tashkent_bot">Купить</a></div>
+    <div class="card"><b>Obsidian Vault Box (NFT)</b><div class="price">28 TON</div><a href="https://t.me/gift_box_tashkent_bot">Купить</a></div>
+    <div class="card"><b>Telegram Premium · 3 мес</b><div class="price">$14</div><a href="https://t.me/gift_box_tashkent_bot">Купить</a></div>
+    <div class="card"><b>Telegram Premium · 12 мес</b><div class="price">$42</div><a href="https://t.me/gift_box_tashkent_bot">Купить</a></div>
+    <div class="card"><b>@royal_gift</b><div class="price">190 TON</div><a href="https://t.me/gift_box_tashkent_bot">Купить</a></div>
+    <div class="card"><b>@tashkent_vault</b><div class="price">120 TON</div><a href="https://t.me/gift_box_tashkent_bot">Купить</a></div>
+  </div>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}</script>
+</body>
+</html>
