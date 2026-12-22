@@ -3,43 +3,93 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gift Box</title>
+  <title>Gift Box — Royal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    body { margin:0; padding:16px; background:#09080b; color:#f7f4ec; font-family:system-ui,sans-serif; }
-    .h { font-size:20px; font-weight:800; color:#ffe39f; margin-bottom:12px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
-    .c { background:#16131a; border:1px solid rgba(230,193,109,.35); border-radius:14px; padding:12px; }
-    .p { color:#e6c16d; font-weight:700; margin:6px 0 10px; }
-    button { width:100%; padding:9px; border:0; border-radius:10px; background:#e6c16d; color:#141008; font-weight:700; cursor:pointer; }
-  </style>
-</head>
-<body>
-  <div class="h">GIFT BOX · ROYAL</div>
-  <div class="grid" id="list"></div>
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
-    const items = [
-      ["Golden Crown Gift (NFT)", "45 TON"],
-      ["Obsidian Vault Box (NFT)", "28 TON"],
-      ["Telegram Premium · 3 мес", "$14"],
-      ["Telegram Premium · 12 мес", "$42"],
-      ["@royal_gift", "190 TON"],
-      ["@tashkent_vault", "120 TON"]
-    ];
-    const box = document.getElementById("list");
-    items.forEach(([name, price]) => {
-      const el = document.createElement("div");
-      el.className = "c";
-      el.innerHTML = `<div><b>${name}</b></div><div class="p">${price}</div><button>Купить</button>`;
-      el.querySelector("button").onclick = () => {
-        const data = JSON.stringify({ item: name, price });
-        if (tg && tg.sendData) tg.sendData(data);
-        else alert(name + " — " + price);
-      };
-      box.appendChild(el);
-    });
-  </script>
-</body>
-</html>
+    :root {
+      --bg: #070709;
+      --panel: #131117;
+      --panel-2: #1b1720;
+      --gold: #e6c16d;
+      --gold-hi: #ffe39f;
+      --gold-lo: #9b772e;
+      --text: #f7f4ec;
+      --muted: #a69d8a;
+      --line: rgba(230, 193, 109, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(820px 360px at 50% -60px, rgba(230, 193, 109, 0.2), transparent 65%),
+        var(--bg);
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1d1711, #0e0d11);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .brand {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: var(--gold-hi);
+    }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .tag {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-hi);
+      background: rgba(230, 193, 109, 0.12);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      color: #141008;
+      border-color: var(--gold-hi);
+      background: linear-gradient(135deg, var(--gold-hi), var(--gold));
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, var
