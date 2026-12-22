@@ -1,44 +1,102 @@
-<!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gift Box — NFT, Premium, Usernames</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: #070709;
-      --bg-2: #0f0e11;
-      --card: #141216;
-      --card-2: #1b171d;
-      --gold: #e6c16d;
-      --gold-bright: #ffe39f;
-      --gold-dim: #9e7b34;
-      --text: #f7f4ec;
-      --muted: #a69d8a;
-      --border: rgba(230, 193, 109, 0.22);
-      --border-strong: rgba(255, 227, 159, 0.55);
+<script>
+  try {
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      tg.setHeaderColor?.("#0f0e11");
+      tg.setBackgroundColor?.("#070709");
     }
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(900px 420px at 50% -10%, rgba(230, 193, 109, 0.16), transparent 65%),
-        radial-gradient(600px 380px at 90% 20%, rgba(158, 123, 52, 0.12), transparent 60%),
-        var(--bg);
-      padding: 16px 14px 96px;
+    const user = tg?.initDataUnsafe?.user;
+    const subEl = document.getElementById("user-sub");
+    if (subEl) {
+      subEl.textContent = user
+        ? `${user.first_name}${user.username ? ` · @${user.username}` : ""} · ID ${user.id}`
+        : "Режим предпросмотра (открой внутри @gift_box_tashkent_bot)";
     }
 
-    .app { max-width: 820px; margin: 0 auto; }
+    const catalogData = [
+      { id: "nft_plush_gold", cat: "nft", badge: "NFT · 1/250", icon: "👑", title: "Golden Crown Gift", desc: "Коллекционный подарок с передачей на кошелёк или аккаунт.", price: "45 TON", meta: "Мгновенно" },
+      { id: "nft_vault", cat: "nft", badge: "NFT · RARE", icon: "🗝️", title: "Obsidian Vault Box", desc: "Лимитированный бокс с редким трейтом и сертификатом.", price: "28 TON", meta: "В наличии" },
+      { id: "prem_3", cat: "premium", badge: "PREMIUM", icon: "✦", title: "Telegram Premium · 3 мес", desc: "Активация подарком на указанный аккаунт без входа.", price: "$14", meta: "Автовыдача" },
+      { id: "prem_12", cat: "premium", badge: "BEST VALUE", icon: "💎", title: "Telegram Premium · 12 мес", desc: "Годовая подписка со скидкой и приоритетной поддержкой.", price: "$42", meta: "Хит" },
+      { id: "user_vip_1", cat: "username", badge: "USERNAME", icon: "@", title: "@royal_gift", desc: "Короткий брендовый юзернейм для канала или магазина.", price: "190 TON", meta: "Fragment-ready" },
+      { id: "user_vip_2", cat: "username", badge: "USERNAME", icon: "⚡", title: "@tashkent_vault", desc: "Локальный премиум-хэндл под витрину или сервис.", price: "120 TON", meta: "Свободен" }
+    ];
 
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
+    let activeCat = "all";
+    let selectedItem = null;
+    const catalogEl = document.getElementById("catalog");
+    const modalEl = document.getElementById("modal");
+    const targetInput = document.getElementById("m-target");
+    const noteInput = document.getElementById("m-note");
+
+    function render() {
+      const list = activeCat === "all" ? catalogData : catalogData.filter((x) => x.cat === activeCat);
+      catalogEl.innerHTML = "";
+      list.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="badge">${item.badge}</span>
+              <span class="meta">${item.meta}</span>
+            </div>
+            <div class="art" style="margin-top:10px;">${item.icon}</div>
+            <div class="title" style="margin-top:10px;">${item.title}</div>
+            <div class="desc">${item.desc}</div>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">${item.price}</span>
+              <span class="meta">Gift Box</span>
+            </div>
+            <button class="btn-gold" style="margin-top:10px;" type="button">Купить</button>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          selectedItem = item;
+          document.getElementById("m-cat").textContent = item.badge;
+          document.getElementById("m-title").textContent = item.title;
+          document.getElementById("m-price").textContent = item.price;
+          targetInput.value = user?.username ? `@${user.username}` : "";
+          noteInput.value = "";
+          modalEl.classList.add("open");
+        });
+        catalogEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("m-close")?.addEventListener("click", () => modalEl.classList.remove("open"));
+    document.getElementById("m-submit")?.addEventListener("click", () => {
+      if (!selectedItem) return;
+      const order = {
+        bot: "@gift_box_tashkent_bot",
+        item_id: selectedItem.id,
+        title: selectedItem.title,
+        price: selectedItem.price,
+        recipient: targetInput.value.trim() || "self",
+        note: noteInput.value.trim(),
+        buyer_id: user?.id ?? null
+      };
+      if (tg?.sendData) tg.sendData(JSON.stringify(order));
+      else alert(`Заявка: ${order.title} (${order.price}) для ${order.recipient}`);
+      modalEl.classList.remove("open");
+    });
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    render();
+  } catch (err) {
+    document.body.innerHTML = `<pre style="color:#ffe39f;padding:16px;white-space:pre-wrap;">Ошибка JS: ${err.message}</pre>`;
+  }
+</script>
